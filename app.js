@@ -167,7 +167,7 @@ function renderChampionshipMini() {
 }
 
 function renderPointsCrownsMini() {
-  const header = '<div class="mini-row mini-head"><span>Owner</span><span>Years</span><span>Total</span></div>';
+  const header = '<div class="mini-row mini-head"><span>Team</span><span>Years</span><span>Total</span></div>';
   const rows = REGULAR_SEASON_POINTS_CROWNS
     .map((crown) => `<div class="mini-row"><span>${crown.owner}</span><span>${crown.years}</span><span>${crown.total}</span></div>`)
     .join('');
