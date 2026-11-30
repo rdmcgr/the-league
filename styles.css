@@ -1218,18 +1218,21 @@ svg {
   background: #111923;
 }
 
-#championship-mini .mini-row {
+#championship-mini .mini-row,
+#points-crowns-mini .mini-row {
   display: grid;
   grid-template-columns: 1fr 2fr auto;
   align-items: center;
   gap: 0.55rem;
 }
 
-#championship-mini .mini-row span {
+#championship-mini .mini-row span,
+#points-crowns-mini .mini-row span {
   text-align: left;
 }
 
-#championship-mini .mini-head {
+#championship-mini .mini-head,
+#points-crowns-mini .mini-head {
   background: transparent;
   border: none;
   padding: 0 0.15rem;

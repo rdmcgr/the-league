@@ -23,6 +23,14 @@ const TEAM_COLORS = {
   'Nikki T.': '#c0cad8',
 };
 
+const REGULAR_SEASON_POINTS_CROWNS = [
+  { owner: 'Mike L.', years: '2012, 2017, 2024', total: 3 },
+  { owner: 'Rory M.', years: '2007, 2023, 2025', total: 3 },
+  { owner: 'Rich S.', years: '2021, 2022', total: 2 },
+  { owner: 'Adam D.', years: '2018, 2019', total: 2 },
+  { owner: 'Kevin L.', years: '2014, 2020', total: 2 },
+];
+
 const KEEPER_OWNER_NAMES = {
   'He Hate Me': 'Rory M.',
   'Rachel Niquols Espn': 'Kevin L.',
@@ -156,6 +164,14 @@ function renderChampionshipMini() {
     })
     .join('');
   document.getElementById('championship-mini').innerHTML = `${header}${rows}`;
+}
+
+function renderPointsCrownsMini() {
+  const header = '<div class="mini-row mini-head"><span>Owner</span><span>Years</span><span>Total</span></div>';
+  const rows = REGULAR_SEASON_POINTS_CROWNS
+    .map((crown) => `<div class="mini-row"><span>${crown.owner}</span><span>${crown.years}</span><span>${crown.total}</span></div>`)
+    .join('');
+  document.getElementById('points-crowns-mini').innerHTML = `${header}${rows}`;
 }
 
 function parseYearList(text) {
@@ -1116,6 +1132,7 @@ function renderAll() {
   renderCurrentChampion();
   renderAllTimeTable();
   renderChampionshipMini();
+  renderPointsCrownsMini();
   renderTrophyMini();
   renderWinsLeaders();
   renderWinsBarChart();
@@ -1136,15 +1153,23 @@ async function boot() {
   initSportsbookOddsExplainer();
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-  const res = await fetch('./data/league-data.json?v=20260228c', { cache: 'no-store' });
-  state.data = await res.json();
-  const keepersRes = await fetch('./data/keepers.json?v=20260908a', { cache: 'no-store' });
-  state.keepers = await keepersRes.json();
-  const lineupsRes = await fetch('./data/starting-lineups.json?v=20260904a', { cache: 'no-store' });
-  state.startingLineups = await lineupsRes.json();
-  const futuresSource = window.location.protocol === 'file:' ? './data/futures.json' : './futures.php';
-  const futuresRes = await fetch(futuresSource, { cache: 'no-store' });
-  const futures = await futuresRes.json();
+  const localData = window.LOCAL_DASHBOARD_DATA;
+  let futures;
+  if (window.location.protocol === 'file:' && localData) {
+    state.data = localData.leagueData;
+    state.keepers = localData.keepers;
+    state.startingLineups = localData.startingLineups;
+    futures = localData.futures;
+  } else {
+    const res = await fetch('./data/league-data.json?v=20260228c', { cache: 'no-store' });
+    state.data = await res.json();
+    const keepersRes = await fetch('./data/keepers.json?v=20260908a', { cache: 'no-store' });
+    state.keepers = await keepersRes.json();
+    const lineupsRes = await fetch('./data/starting-lineups.json?v=20260904a', { cache: 'no-store' });
+    state.startingLineups = await lineupsRes.json();
+    const futuresRes = await fetch('./futures.php', { cache: 'no-store' });
+    futures = await futuresRes.json();
+  }
 
   renderAll();
   initAllTimeEvents();
