@@ -883,20 +883,24 @@ main {
   }
 
   .league-record {
-    display: block;
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.55rem;
     padding: 0.55rem 0.6rem;
   }
 
   .league-record-label {
     display: block;
     line-height: 1.15;
-    margin-bottom: 0.22rem;
+    margin-bottom: 0;
   }
 
   .league-record > span:last-child {
     display: block;
     line-height: 1.35;
-    overflow-wrap: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .weekly-score-break { display: block; }
