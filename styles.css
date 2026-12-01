@@ -1331,6 +1331,15 @@ svg {
   font-size: 0.9rem;
 }
 
+/* Owner-profile points crown honor strip. */
+#hhm-page .hhm-points-crown { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--hhm-gold) 72%, var(--hhm-line)); border-top: 3px solid var(--hhm-gold); border-radius: 4px 4px 8px 8px; background-color: var(--hhm-panel); background-image: linear-gradient(135deg, rgba(255,255,255,.08), transparent 36%), repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); box-shadow: 0 5px 12px rgba(0,0,0,.16); }
+#hhm-page .hhm-points-crown-icon { display: grid; place-items: center; width: 58px; height: 46px; color: var(--hhm-gold); filter: drop-shadow(0 2px 1px rgba(0,0,0,.22)); }
+#hhm-page .hhm-points-crown-icon svg { width: 54px; height: 42px; display: block; }
+#hhm-page .hhm-points-crown-copy { min-width: 0; }
+#hhm-page .hhm-points-crown-copy strong { display: block; color: var(--hhm-gold); font-size: 15px; letter-spacing: .02em; }
+#hhm-page .hhm-points-crown-years { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+#hhm-page .hhm-points-crown-years span { padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--hhm-gold) 70%, var(--hhm-line)); border-radius: 999px; color: var(--hhm-gold); background: color-mix(in srgb, var(--hhm-gold) 12%, transparent); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
 .points-leaders {
   margin: 0 0 0.7rem;
   padding: 0.6rem 0.7rem;
@@ -1429,6 +1438,12 @@ svg {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.55rem;
   }
+
+  #hhm-page .hhm-points-crown { grid-template-columns: auto minmax(0, 1fr); gap: 9px; padding: 11px 12px; }
+  #hhm-page .hhm-points-crown-icon { width: 48px; height: 38px; }
+  #hhm-page .hhm-points-crown-icon svg { width: 45px; height: 35px; }
+  #hhm-page .hhm-points-crown-copy strong { font-size: 13px; }
+  #hhm-page .hhm-points-crown-years { grid-column: 1 / -1; justify-content: flex-start; padding-left: 52px; }
 
   /* Keep the championship market readable without making its four columns feel hidden on phones. */
   #futures-odds-table {
