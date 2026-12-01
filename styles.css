@@ -1271,6 +1271,66 @@ svg {
   margin: 0.55rem 0 0;
 }
 
+.points-crowns-intro {
+  margin: -0.15rem 0 0.7rem;
+}
+
+.points-crown-seasons {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.points-crown-season {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(10rem, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111923;
+}
+
+.points-crown-year {
+  color: var(--accent-2);
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.025rem;
+}
+
+.points-crown-team {
+  display: grid;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.points-crown-team strong {
+  overflow-wrap: anywhere;
+}
+
+.points-crown-team span,
+.points-crown-details small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.points-crown-details {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1rem;
+}
+
+.points-crown-details span {
+  display: grid;
+  gap: 0.12rem;
+  white-space: nowrap;
+}
+
+.points-crown-details b {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
 .points-leaders {
   margin: 0 0 0.7rem;
   padding: 0.6rem 0.7rem;
@@ -1350,6 +1410,24 @@ svg {
     padding: 0.3rem 0.35rem;
     font-size: 0.74rem;
     line-height: 1.15;
+  }
+
+  .points-crown-season {
+    grid-template-columns: 3.8rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.38rem 0.55rem;
+    padding: 0.55rem;
+  }
+
+  .points-crown-year {
+    font-size: 1rem;
+    padding-top: 0.08rem;
+  }
+
+  .points-crown-details {
+    grid-column: 2 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem;
   }
 
   /* Keep the championship market readable without making its four columns feel hidden on phones. */

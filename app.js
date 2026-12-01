@@ -31,6 +31,24 @@ const REGULAR_SEASON_POINTS_CROWNS = [
   { owner: 'Kevin L.', years: '2020, 2014', total: 2 },
 ];
 
+const POINTS_CROWN_SEASONS = [
+  { year: 2025, team: 'He Hate Me', owner: 'Rory M.', points: 1459.52, place: '2nd' },
+  { year: 2024, team: 'AgnesTing', owner: 'Mike L.', points: 1510.84, place: '4th' },
+  { year: 2023, team: 'He Hate Me', owner: 'Rory M.', points: 1687.48, place: '2nd' },
+  { year: 2022, team: 'You just got stewed', owner: 'Rich S.', points: 1521.78, place: '3rd' },
+  { year: 2021, team: 'Stew stoppers', owner: 'Rich S.', points: 1563.5, place: '3rd' },
+  { year: 2020, team: 'Rachel Niquols Espn', owner: 'Kevin L.', points: 1417.4, place: '2nd' },
+  { year: 2019, team: 'Sunset Strips', owner: 'Adam D.', points: 1447.86, place: '3rd' },
+  { year: 2018, team: 'Sunset Strips', owner: 'Adam D.', points: 1502.28, place: '4th' },
+  { year: 2017, team: 'AgnesTing', owner: 'Mike L.', points: 1411.7, place: '1st' },
+  { year: 2016, team: 'Umass is soft', owner: 'Ryan N.', points: 1417.76, place: '3rd' },
+  { year: 2015, team: 'The Herdsman', owner: 'Paul L.', points: 1444.74, place: '2nd' },
+  { year: 2014, team: 'Rachel Niquols Espn', owner: 'Kevin L.', points: 1397.86, place: '4th' },
+  { year: 2013, team: 'See you at Halftime', owner: 'Alex K.', points: 1438.66, place: '3rd' },
+  { year: 2012, team: 'AgnesTing', owner: 'Mike L.', points: 1377.5, place: '3rd' },
+  { year: 2011, team: 'Stack Jack', owner: 'Greg', points: 1350, place: '2nd' },
+];
+
 const KEEPER_OWNER_NAMES = {
   'He Hate Me': 'Rory M.',
   'Rachel Niquols Espn': 'Kevin L.',
@@ -172,6 +190,21 @@ function renderPointsCrownsMini() {
     .map((crown) => `<div class="mini-row"><span>${crown.owner}</span><span>${crown.years}</span><span>${crown.total}</span></div>`)
     .join('');
   document.getElementById('points-crowns-mini').innerHTML = `${header}${rows}`;
+}
+
+function renderPointsCrownSeasons() {
+  const holder = document.getElementById('points-crown-seasons');
+  if (!holder) return;
+  holder.innerHTML = POINTS_CROWN_SEASONS.map((season) => `
+    <article class="points-crown-season">
+      <div class="points-crown-year">${season.year}</div>
+      <div class="points-crown-team"><strong>${season.team}</strong><span>${season.owner}</span></div>
+      <div class="points-crown-details">
+        <span><small>Regular season</small><b>${season.points.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} pts</b></span>
+        <span><small>Final place</small><b>${season.place}</b></span>
+      </div>
+    </article>
+  `).join('');
 }
 
 function parseYearList(text) {
@@ -1129,6 +1162,7 @@ function renderAll() {
     ? `Note: includes data starting with the ${pointsYears[0]} season.`
     : 'Note: includes data starting with the N/A season.';
   renderPointsLeaders();
+  renderPointsCrownSeasons();
   renderCurrentChampion();
   renderAllTimeTable();
   renderChampionshipMini();
@@ -1154,8 +1188,9 @@ async function boot() {
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   const localData = window.LOCAL_DASHBOARD_DATA;
+  const isLocalPreview = window.location.protocol === 'file:' || ['127.0.0.1', 'localhost'].includes(window.location.hostname);
   let futures;
-  if (window.location.protocol === 'file:' && localData) {
+  if (isLocalPreview && localData) {
     state.data = localData.leagueData;
     state.keepers = localData.keepers;
     state.startingLineups = localData.startingLineups;
