@@ -47,6 +47,11 @@ const POINTS_CROWN_SEASONS = [
   { year: 2013, team: 'See you at Halftime', owner: 'Alex K.', points: 1438.66, place: '3rd' },
   { year: 2012, team: 'AgnesTing', owner: 'Mike L.', points: 1377.5, place: '3rd' },
   { year: 2011, team: 'Stack Jack', owner: 'Greg', points: 1350, place: '2nd' },
+  { year: 2010, team: 'Team Winner', owner: 'Nick P.', points: 1247, place: '6th' },
+  { year: 2009, team: "Orton's Magic NBeard", owner: 'Kevin E.', points: 1245, place: '3rd' },
+  { year: 2008, team: 'JoeCarterHatesDenver', owner: 'Greg', points: 1274, place: '3rd' },
+  { year: 2007, team: 'Rory F. Baby', owner: 'Rory M.', points: 1150, place: '2nd' },
+  { year: 2006, team: 'Redemption', owner: 'Unknown', points: 874, place: '6th' },
 ];
 
 const KEEPER_OWNER_NAMES = {
