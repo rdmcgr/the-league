@@ -1,0 +1,15 @@
+{
+  "name": "The League | Shockafella Fantasy Football",
+  "short_name": "The League",
+  "icons": [
+    {
+      "src": "./images/league-favicon-512.png?v=20261207",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#0c0f14",
+  "background_color": "#0c0f14",
+  "display": "standalone"
+}
