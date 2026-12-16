@@ -32,7 +32,7 @@ const REGULAR_SEASON_POINTS_CROWNS = [
 ];
 
 const POINTS_CROWN_SEASONS = [
-  { year: 2026, team: 'He Hate Me', owner: 'Rory M.', points: 1605.34, place: '1st' },
+  { year: 2026, team: 'He Hate Me', owner: 'Rory M.', points: 1605.34, place: 'TBD' },
   { year: 2025, team: 'He Hate Me', owner: 'Rory M.', points: 1459.52, place: '2nd' },
   { year: 2024, team: 'AgnesTing', owner: 'Mike L.', points: 1510.84, place: '4th' },
   { year: 2023, team: 'He Hate Me', owner: 'Rory M.', points: 1687.48, place: '2nd' },
