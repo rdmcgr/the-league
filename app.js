@@ -25,13 +25,14 @@ const TEAM_COLORS = {
 
 const REGULAR_SEASON_POINTS_CROWNS = [
   { owner: 'Mike L.', years: '2024, 2017, 2012', total: 3 },
-  { owner: 'Rory M.', years: '2025, 2023, 2007', total: 3 },
+  { owner: 'Rory M.', years: '2026, 2025, 2023, 2007', total: 4 },
   { owner: 'Rich S.', years: '2022, 2021', total: 2 },
   { owner: 'Adam D.', years: '2019, 2018', total: 2 },
   { owner: 'Kevin L.', years: '2020, 2014', total: 2 },
 ];
 
 const POINTS_CROWN_SEASONS = [
+  { year: 2026, team: 'He Hate Me', owner: 'Rory M.', points: 1605.34, place: '1st' },
   { year: 2025, team: 'He Hate Me', owner: 'Rory M.', points: 1459.52, place: '2nd' },
   { year: 2024, team: 'AgnesTing', owner: 'Mike L.', points: 1510.84, place: '4th' },
   { year: 2023, team: 'He Hate Me', owner: 'Rory M.', points: 1687.48, place: '2nd' },
