@@ -24,8 +24,8 @@ const TEAM_COLORS = {
 };
 
 const REGULAR_SEASON_POINTS_CROWNS = [
-  { owner: 'Mike L.', years: '2024, 2017, 2012', total: 3 },
   { owner: 'Rory M.', years: '2026, 2025, 2023, 2007', total: 4 },
+  { owner: 'Mike L.', years: '2024, 2017, 2012', total: 3 },
   { owner: 'Rich S.', years: '2022, 2021', total: 2 },
   { owner: 'Adam D.', years: '2019, 2018', total: 2 },
   { owner: 'Kevin L.', years: '2020, 2014', total: 2 },
